@@ -2,6 +2,7 @@ import { User } from '../models/user.model.js';
 import { uploadPhotoOrVideo } from '../config/cloudnary.js';
 import { generateOTP } from '../config/generateOTP.js';
 import twilio from "twilio";
+require("dotenv").config();
 
 export const userRegister = async (req, res) => {
     try {
@@ -46,46 +47,8 @@ export const userRegister = async (req, res) => {
 };
 
 
-// const accountSid = "AC9b9ce579eaba24844c09f097332932b4";
-// const authToken = "your_twilio_auth_token";
-// const client = twilio(accountSid, authToken);
-
-
-// export const userLogin = async (req, res) => {
-    //     try {
-//         let { mobileNumber } = req.body;
-//         mobileNumber = Number(mobileNumber);
-
-//         const loginUser = await User.findOne({ mobileNumber });
-
-//         // Always generate OTP
-//         const otp = generateOTP();
-//         otpStore[mobileNumber] = otp;
-//         console.log("Generated OTP:", otp);
-
-//         if (loginUser) {
-//             // Existing user
-//             return res.status(200).json({
-//                 success: true,
-//                 isRegistered: true,
-//                 message: "OTP sent to registered user",
-//             });
-//         } else {
-//             // New user - OTP still sent
-//             return res.status(200).json({
-//                 success: true,
-//                 isRegistered: false,
-//                 message: "OTP sent, user needs to sign up",
-//             });
-//         }
-//     } catch (error) {
-//         console.log("Error in authController-> userLogin", error);
-//         res.json({ success: false });
-//     }
-// };
-
-const accountSid = "AC9b9ce579eaba24844c09f097332932b4";
-const authToken = "b06fbe8de11de65a550fdbb39d9cdb3f";
+const accountSid = process.env.TWILIO_ACCOUNT_SID;
+const authToken = process.env.TWILIO_AUTH_TOKEN;
 const client = twilio(accountSid, authToken);
 let otpStore = {};
 
