@@ -1,7 +1,11 @@
 import { User } from '../models/user.model.js';
 import { uploadPhotoOrVideo } from '../config/cloudnary.js';
 import twilio from "twilio";
+import dotenv from "dotenv";
 
+dotenv.config();
+
+// Twilio client
 const client = twilio(
   process.env.TWILIO_ACCOUNT_SID,
   process.env.TWILIO_AUTH_TOKEN
@@ -9,6 +13,7 @@ const client = twilio(
 
 let otpStore = {};
 
+// -------------------- Register --------------------
 export const userRegister = async (req, res) => {
   try {
     const { userName, mobileNumber, subscription_Plane, userType } = req.body;
@@ -47,6 +52,7 @@ export const userRegister = async (req, res) => {
   }
 };
 
+// -------------------- Login (Send OTP) --------------------
 export const userLogin = async (req, res) => {
   try {
     const { mobileNumber } = req.body;
@@ -67,6 +73,7 @@ export const userLogin = async (req, res) => {
   }
 };
 
+// -------------------- Verify OTP --------------------
 export const verifyOTP = async (req, res) => {
   try {
     const { mobileNumber, otp } = req.body;
