@@ -75,8 +75,9 @@ const __dirname = path.dirname(__filename);
 // ✅ Custom CORS policy
 const corsOptions = {
   origin: [
-    "http://localhost:5173",                  // local frontend
-    "https://disnip-hotstar-front-end.vercel.app" // your deployed frontend
+    "http://localhost:5173",
+    "https://disnip-hotstar-front-end.vercel.app",
+    "https://disnip-hotstar-front-end-git-main-kapils-projects-f1ee47d5.vercel.app" // add this
   ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
@@ -84,6 +85,8 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
+app.options("disnip-hotstar-front-end.vercel.app", cors(corsOptions));
+
 
 // Middleware
 app.use(express.json());
