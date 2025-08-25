@@ -75,15 +75,17 @@ const __dirname = path.dirname(__filename);
 // ✅ Custom CORS policy
 const corsOptions = {
   origin: [
-    "http://localhost:5173",   // Local frontend
-    "https://yourfrontend.com" // Production frontend
+    "http://localhost:5173",                  // local frontend
+    "https://disnip-hotstar-front-end.vercel.app" // your deployed frontend
   ],
   methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true
 };
-app.use(cors());
 
+app.use(cors(corsOptions));
+
+app.options("*", cors(corsOptions)); // enable preflight for all routes
 // Middleware
 app.use(express.json());
 
