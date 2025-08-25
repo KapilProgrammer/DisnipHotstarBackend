@@ -132,6 +132,20 @@ app.get("/api/characters", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
+app.get("/api/news", async (req, res) => {
+  try {
+    const response = await axios.get("https://newsapi.org/v2/everything", {
+      params: {
+        q: "Marvel",
+        apiKey: process.env.NEWS_API_KEY,  // keep it secret
+      },
+    });
+    res.json(response.data);
+  } catch (err) {
+    console.error("NewsAPI error:", err.message);
+    res.status(500).json({ error: "Failed to fetch news" });
+  }
+});
 
 
 // Start Server
